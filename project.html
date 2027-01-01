@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopZone - Online Shopping Marketplace</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #e3e6e6;
+      color: #0f1111;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background-color: #131921;
+      color: #ffffff;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      gap: 15px;
+    }
+
+    .nav-logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 10px;
+      border: 1px solid transparent;
+    }
+
+    .nav-logo span {
+      color: #ff9900;
+    }
+
+    .nav-logo:hover,
+    .nav-item:hover {
+      border: 1px solid #ffffff;
+      border-radius: 2px;
+    }
+
+    .nav-search {
+      display: flex;
+      flex: 1;
+      max-width: 750px;
+      height: 40px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .search-select {
+      background-color: #e6e6e6;
+      border: none;
+      padding: 0 10px;
+      font-size: 12px;
+      color: #333;
+      border-right: 1px solid #ccc;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      padding: 0 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-btn {
+      background-color: #febd69;
+      border: none;
+      padding: 0 18px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .search-btn:hover {
+      background-color: #f3a847;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-item {
+      padding: 6px 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-item small {
+      display: block;
+      font-size: 11px;
+      color: #ccc;
+    }
+
+    .nav-item strong {
+      font-size: 13px;
+    }
+
+    .cart-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: bold;
+    }
+
+    .cart-count {
+      background-color: #f08804;
+      color: #111;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+    /* Secondary Panel */
+    .panel {
+      background-color: #232f3e;
+      color: #ffffff;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .panel a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 4px;
+      border: 1px solid transparent;
+    }
+
+    .panel a:hover {
+      border: 1px solid #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to bottom, #1e3c72, #2a5298, #e3e6e6);
+      height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 40px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: #0f1111;
+      padding: 10px 24px;
+      border-radius: 2px;
+      margin-top: 15px;
+    }
+
+    /* Product Grid */
+    .shop-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 0 20px 30px 20px;
+      margin-top: -100px;
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card {
+      background-color: #ffffff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      background-color: #f4f4f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 12px;
+      border: 1px solid #eee;
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-price {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .card-rating {
+      color: #ffa41c;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-btn {
+      display: block;
+      text-align: center;
+      background-color: #ffd814;
+      color: #0f1111;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      border: 1px solid #fcd200;
+      margin-bottom: 8px;
+    }
+
+    .card-btn:hover {
+      background-color: #f7ca00;
+    }
+
+    .card-link {
+      font-size: 13px;
+      color: #007185;
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+      color: #c7511f;
+    }
+
+    /* Footer */
+    .back-to-top {
+      background-color: #37475a;
+      color: #ffffff;
+      text-align: center;
+      padding: 15px;
+      font-size: 13px;
+    }
+
+    .back-to-top a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      background-color: #232f3e;
+      color: #dddddd;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+      padding: 40px 10%;
+      font-size: 13px;
+    }
+
+    .footer-links h3 {
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: #dddddd;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      background-color: #131921;
+      color: #cccccc;
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="top">
+    <nav class="navbar">
+      <a href="#" class="nav-logo">Shop<span>Zone</span></a>
+
+      <form class="nav-search">
+        <select class="search-select">
+          <option>All</option>
+          <option>Electronics</option>
+          <option>Fashion</option>
+          <option>Home</option>
+          <option>Books</option>
+        </select>
+        <input type="text" class="search-input" placeholder="Search ShopZone" />
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+
+      <div class="nav-links">
+        <a href="#" class="nav-item">
+          <small>Hello, Sign in</small>
+          <strong>Account & Lists</strong>
+        </a>
+        <a href="#" class="nav-item">
+          <small>Returns</small>
+          <strong>& Orders</strong>
+        </a>
+        <a href="#" class="nav-item cart-link">
+          <span>Cart</span>
+          <span class="cart-count">3</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="panel">
+      <a href="#"><strong>All Categories</strong></a>
+      <a href="#">Today's Deals</a>
+      <a href="#">Customer Service</a>
+      <a href="#">Best Sellers</a>
+      <a href="#">Electronics</a>
+      <a href="#">Fashion</a>
+      <a href="#">Home & Kitchen</a>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <h1>Big Seasonal Sale — Up to 60% Off</h1>
+    <p>Free delivery on your first order. Explore deals across electronics, fashion, and home essentials.</p>
+  </section>
+
+  <!-- Product Grid -->
+  <main class="shop-section">
+    <article class="card">
+      <div>
+        <h2>Wireless Headphones</h2>
+        <div class="card-img">
+          <img src="https://via.placeholder.com/300x200/232f3e/ffffff?text=Headphones" alt="Wireless Headphones" />
+        </div>
+        <div class="card-price">₹2,499</div>
+        <div class="card-rating">★★★★☆ (1,240)</div>
+      </div>
+      <div>
+        <a href="#" class="card-btn">Add to Cart</a>
+        <a href="#" class="card-link">See product details</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <h2>Smart Fitness Watch</h2>
+        <div class="card-img">
+          <img src="https://via.placeholder.com/300x200/37475a/ffffff?text=Smart+Watch" alt="Smart Fitness Watch" />
+        </div>
+        <div class="card-price">₹3,199</div>
+        <div class="card-rating">★★★★★ (890)</div>
+      </div>
+      <div>
+        <a href="#" class="card-btn">Add to Cart</a>
+        <a href="#" class="card-link">See product details</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <h2>Minimalist Backpack</h2>
+        <div class="card-img">
+          <img src="https://via.placeholder.com/300x200/131921/ffffff?text=Backpack" alt="Minimalist Backpack" />
+        </div>
+        <div class="card-price">₹1,299</div>
+        <div class="card-rating">★★★★☆ (530)</div>
+      </div>
+      <div>
+        <a href="#" class="card-btn">Add to Cart</a>
+        <a href="#" class="card-link">See product details</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <h2>Mechanical Keyboard</h2>
+        <div class="card-img">
+          <img src="https://via.placeholder.com/300x200/007185/ffffff?text=Keyboard" alt="Mechanical Keyboard" />
+        </div>
+        <div class="card-price">₹4,499</div>
+        <div class="card-rating">★★★★★ (412)</div>
+      </div>
+      <div>
+        <a href="#" class="card-btn">Add to Cart</a>
+        <a href="#" class="card-link">See product details</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <h2>Running Sneakers</h2>
+        <div class="card-img">
+          <img src="https://via.placeholder.com/300x200/555555/ffffff?text=Sneakers" alt="Running Sneakers" />
+        </div>
+        <div class="card-price">₹2,899</div>
+        <div class="card-rating">★★★★☆ (2,100)</div>
+      </div>
+      <div>
+        <a href="#" class="card-btn">Add to Cart</a>
+        <a href="#" class="card-link">See product details</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <h2>Ceramic Coffee Mug Set</h2>
+        <div class="card-img">
+          <img src="https://via.placeholder.com/300x200/8d6e63/ffffff?text=Coffee+Mugs" alt="Coffee Mug Set" />
+        </div>
+        <div class="card-price">₹799</div>
+        <div class="card-rating">★★★★☆ (315)</div>
+      </div>
+      <div>
+        <a href="#" class="card-btn">Add to Cart</a>
+        <a href="#" class="card-link">See product details</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <h2>LED Desk Lamp</h2>
+        <div class="card-img">
+          <img src="https://via.placeholder.com/300x200/2c3e50/ffffff?text=Desk+Lamp" alt="LED Desk Lamp" />
+        </div>
+        <div class="card-price">₹1,450</div>
+        <div class="card-rating">★★★★★ (670)</div>
+      </div>
+      <div>
+        <a href="#" class="card-btn">Add to Cart</a>
+        <a href="#" class="card-link">See product details</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <h2>Portable Bluetooth Speaker</h2>
+        <div class="card-img">
+          <img src="https://via.placeholder.com/300x200/1a252f/ffffff?text=Speaker" alt="Bluetooth Speaker" />
+        </div>
+        <div class="card-price">₹1,999</div>
+        <div class="card-rating">★★★★☆ (1,540)</div>
+      </div>
+      <div>
+        <a href="#" class="card-btn">Add to Cart</a>
+        <a href="#" class="card-link">See product details</a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="back-to-top">
+      <a href="#top">Back to top</a>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h3>Get to Know Us</h3>
+        <ul>
+          <li><a href="#">About ShopZone</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Make Money with Us</h3>
+        <ul>
+          <li><a href="#">Sell on ShopZone</a></li>
+          <li><a href="#">Become an Affiliate</a></li>
+          <li><a href="#">Advertise Your Products</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Customer Support</h3>
+        <ul>
+          <li><a href="#">Your Account</a></li>
+          <li><a href="#">Returns Centre</a></li>
+          <li><a href="#">Help</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 ShopZone Marketplace. Demo project built with HTML & CSS.
+    </div>
+  </footer>
+
+</body>
+</html>
